@@ -12,7 +12,7 @@ func flags() string {
 	var flag string
 
 	if len(os.Args) == 1 {
-		flag = "--zero"
+		flag = "--create"
 	} else {
 		flag = os.Args[1]
 	}

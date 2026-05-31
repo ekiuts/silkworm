@@ -7,20 +7,18 @@ import (
 
 // Launch the program and execute as directed by the supplied flag
 func main() {
-	var flag string = flags()
+	flag := flags()
 	logo()
 
 	switch flag {
 	case "-h", "--help":
 		help()
-	case "-r", "--run":
+	case "-c", "--create":
 		credits()
 		clearout(temp)
 		serialize()
 		sifter()
 	case "-v", "--version":
-	case "--zero":
-		alert("No flag detected - ")
 	default:
 		alert("Unknown argument(s) - ")
 	}
@@ -45,17 +43,15 @@ func alert(message string) {
 // Print help information for using the program
 func help() {
 	Yellow.Println("\nUsage:")
-	fmt.Println("  [program] [flag]")
-	Yellow.Println("\nOperational Flags:")
+	fmt.Println("  [program] [optional flag]")
+	Yellow.Println("\n Flags:")
 	Green.Printf("%s", "  -h, --help")
 	fmt.Println("		Help Information")
-	Green.Printf("%s", "  -r, --run")
-	fmt.Println("		Run Program")
 	Green.Printf("%s", "  -v, --version")
 	fmt.Println("		Display Program Version")
 	Yellow.Println("\nExample:")
-	fmt.Println("  Adding your path to file if necessary, run:")
-	Green.Printf("%s", "    silkworm -r")
+	fmt.Println("  From the folder containing your compiled executable, run:")
+	Green.Printf("%s", "    silkworm")
 	Yellow.Println("\nHelp:")
 	fmt.Println("  For more information go to:")
 	Green.Println("    https://github.com/farghul/silkworm.git")

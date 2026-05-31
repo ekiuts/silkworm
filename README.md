@@ -15,28 +15,20 @@ A variety of json files to enable ticket creation, authorized querying, and chan
 Before building the application, change the values of these constants to reflect your environment:
 
 ``` go
-meta     string = "/data/automation/jsons/"
-temp     string = "/data/automation/temp/"
+meta    string = "/data/automation/jsons/"
+temp    string = "/data/automation/temp/"
 ```
 
-Then, from the root folder containing `main.go`, use the command that matches your environment:
-
-### Windows & Mac
+Then, from the root folder containing `main.go`, run:
 
 ``` zsh
-go build -o [name] .
-```
-
-### Linux
-
-``` zsh
-GOOS=linux GOARCH=amd64 go build -o [name] .
+go build -o silkworm .
 ```
 
 ## 🏃 Run
 
 ``` zsh
-silkworm -r
+silkworm
 ```
 
 ## 🎏 Available Flags
@@ -44,7 +36,6 @@ silkworm -r
 | Command               | Action                      |
 |:----------------------|:----------------------------|
 |    `-h, --help`       |   Help information          |
-|    `-r, --run`        |   Run program               |
 |    `-v, --version`    |   Display program version   |
 
 ## 🎫 License
