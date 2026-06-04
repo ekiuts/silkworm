@@ -7,18 +7,6 @@ import (
 	"os/exec"
 )
 
-// Test for too few arguments
-func flags() string {
-	var flag string
-
-	if len(os.Args) == 1 {
-		flag = "--create"
-	} else {
-		flag = os.Args[1]
-	}
-	return flag
-}
-
 // Read the JSON files and Unmarshal the data into the appropriate Go structure
 func serialize() {
 	for index, element := range persistent {
@@ -41,26 +29,30 @@ func serialize() {
 	}
 }
 
+type ExecOptions struct {
+	Stream bool
+	Env    []string
+	Dir    string
+}
+
+// Run a terminal command
+func execute(task string, args []string, opts ExecOptions) ([]byte, error) {
+	cmd := exec.Command(task, args...)
+	cmd.Env = append(os.Environ(), opts.Env...)
+	cmd.Dir = opts.Dir
+
+	if opts.Stream {
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+		return nil, cmd.Run()
+	}
+
+	return cmd.CombinedOutput()
+}
+
 // Write a passed variable to a named file
 func document(name string, d []byte) {
 	inspect(os.WriteFile(name, d, 0666))
-}
-
-// Run a terminal command using flags to customize the output
-func execute(variation, task string, args ...string) []byte {
-	osCmd := exec.Command(task, args...)
-	switch variation {
-	case "-c":
-		result, err := osCmd.Output()
-		inspect(err)
-		return result
-	case "-v":
-		osCmd.Stdout = os.Stdout
-		osCmd.Stderr = os.Stderr
-		err := osCmd.Run()
-		inspect(err)
-	}
-	return nil
 }
 
 // Check for errors, halt the program if found

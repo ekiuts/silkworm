@@ -54,18 +54,19 @@ func switchboard(repo, label, version string) {
 		webscrape(changelog.Spotlight, filter.OPH2+"v"+version+filter.ESP)
 	case "wpengine":
 		webscrape(changelog.WordPress+"advanced-custom-fields/#developers", "/Changelog"+filter.CLH2)
-		content = execute("-c", "sed", "1d", ephemeral[0])
+		content, _ = execute("sed", []string{"1d", ephemeral[0]}, ExecOptions{Stream: false})
 	default:
 		webscrape(changelog.WordPress+label+"/#developers", "/Changelog"+filter.CLH2)
-		content = execute("-c", "sed", "1d", ephemeral[0])
+		content, _ = execute("sed", []string{"1d", ephemeral[0]}, ExecOptions{Stream: false})
 	}
 }
 
+// Grab the webpage content
 func webscrape(link, filter string) {
-	execute("-v", "curl", "-s", link, "-o", ephemeral[1])
-	grep := execute("-c", "sed", "-n", filter, ephemeral[1])
+	execute("curl", []string{"-s", link, "-o", ephemeral[1]}, ExecOptions{Stream: true})
+	grep, _ := execute("sed", []string{"-n", filter, ephemeral[1]}, ExecOptions{Stream: false})
 	document(ephemeral[0], grep)
-	content = execute("-c", "sed", "/^$/d ; s/	//g", ephemeral[0])
+	content, _ = execute("sed", []string{"/^$/d ; s/	//g", ephemeral[0]}, ExecOptions{Stream: false})
 	document(ephemeral[0], content)
 }
 
@@ -88,15 +89,15 @@ func premium(label, version string) {
 		webscrape(changelog.Poly, filter.OPH4+version+filter.End)
 	case "wp-all-export-pro":
 		webscrape(changelog.WPExport, "/"+version+filter.CLH4)
-		content = execute("-c", "sed", "${/h3./d;}", ephemeral[0])
+		content, _ = execute("sed", []string{"${/h3./d;}", ephemeral[0]}, ExecOptions{Stream: false})
 	}
 }
 
 // Special filter to handle the Events Calendar suite of updates
 func eventfilter(version string) {
-	content = execute("-c", "grep", "-v", "<", ephemeral[0])
+	content, _ = execute("grep", []string{"-v", "<", ephemeral[0]}, ExecOptions{Stream: false})
 	document(ephemeral[0], content)
-	content = execute("-c", "sed", "1,3d", ephemeral[0])
+	content, _ = execute("sed", []string{"1,3d", ephemeral[0]}, ExecOptions{Stream: false})
 	content = append([]byte("h3. "+version+"\n"), content...)
 }
 

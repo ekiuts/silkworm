@@ -28,15 +28,16 @@ go build -o silkworm .
 ## 🏃 Run
 
 ``` zsh
-silkworm
+silkworm -c
 ```
 
 ## 🎏 Available Flags
 
 | Command               | Action                      |
 |:----------------------|:----------------------------|
-|    `-h, --help`       |   Help information          |
-|    `-v, --version`    |   Display program version   |
+|    `-h, -help`        |   Help information          |
+|    `-c, -create`      |   Run main program          |
+|    `-v, -version`     |   Display program version   |
 
 ## 🎫 License
 

@@ -6,6 +6,7 @@ import (
 	"golang.org/x/net/html"
 )
 
+// Find and compile the changelog in Atlassian Document Format
 func converter(input string) (*ADFDoc, error) {
 	root, err := html.Parse(strings.NewReader(input))
 	if err != nil {
