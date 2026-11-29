@@ -1,6 +1,6 @@
 # Silkworm
 
-Silkworm is a WordPress plugin update ticket creation tool. It's meant to bridge the gap between [Platypus](https://github.com/farghul/platypus.git) and [Bowerbird](https://github.com/farghul/bowerbird.git), reading the output from *Platypus* and supplying *Bowerbird* with information recieved and tickets created.
+Silkworm is a WordPress plugin update ticket creation tool. It's meant to bridge the gap between [Platypus](https://github.com/ekiuts/platypus.git) and [Bowerbird](https://github.com/ekiuts/bowerbird.git), reading the output from *Platypus* and supplying *Bowerbird* with information recieved and tickets created.
 
 ![Silkworm](cocoons.webp)
 
@@ -41,4 +41,4 @@ silkworm -c
 
 ## 🎫 License
 
-Code is distributed under [The Unlicense](https://github.com/farghul/silkworm/blob/main/LICENSE.md "Unlicense Yourself, Set Your Code Free") and is part of the Public Domain.
+Code is distributed under [The Unlicense](https://github.com/ekiuts/silkworm/blob/main/LICENSE.md "Unlicense Yourself, Set Your Code Free") and is part of the Public Domain.

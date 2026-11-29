@@ -1,5 +1,5 @@
-module github.com/farghul/silkworm
+module github.com/ekiuts/silkworm
 
-go 1.26
+go 1.27
 
-require golang.org/x/net v0.55.0
+require golang.org/x/net v0.63.0

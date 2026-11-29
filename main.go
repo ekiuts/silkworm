@@ -66,7 +66,7 @@ func help() {
 	Green.Printf("%s", "    silkworm")
 	Yellow.Println("\nHelp:")
 	fmt.Println("  For more information go to:")
-	Green.Println("    https://github.com/farghul/silkworm.git")
+	Green.Println("    https://github.com/ekiuts/silkworm.git")
 }
 
 func logo() {
